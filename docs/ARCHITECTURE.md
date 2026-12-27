@@ -78,7 +78,6 @@ Output: Lane boundaries + confidence
 ```
 
 - Architecture: U-Net with ResNet50 backbone
-- Performance: 98.5% accuracy @ 45 FPS
 - Outputs: Left/right lane polynomials, confidence scores
 
 #### Object Detection (src/computer_vision/models/object_detection.py)
@@ -114,7 +113,6 @@ Output: Sign class + confidence
 ```
 
 - Classes: 43 (GTSRB standard)
-- Performance: 99.2% accuracy @ 60+ FPS
 - Includes speed limit extraction
 
 #### Sensor Fusion (src/sensor_fusion/ekf.py)

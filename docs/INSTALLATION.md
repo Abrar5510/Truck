@@ -508,7 +508,6 @@ After successful installation:
 For issues and questions:
 - GitHub Issues: https://github.com/Abrar5510/Truck/issues
 - Documentation: See `docs/` folder
-- API Reference: See `docs/API.md`
 
 ---
 

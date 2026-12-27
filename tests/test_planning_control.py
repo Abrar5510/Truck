@@ -10,7 +10,7 @@ def plan(v, obstacles=()):
 
 
 def test_open_road_does_not_emergency_stop():
-    for v in (0.0, 20.0, 30.0):
+    for v in (i * 0.5 for i in range(61)):  # 0 to 30 m/s
         assert plan(v).behavior != BehaviorState.EMERGENCY_STOP
 
 

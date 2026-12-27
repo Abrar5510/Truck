@@ -151,7 +151,8 @@ class StanleyController:
         to_point_y = fy - ty
 
         # Cross-track error (positive = left of path)
-        cross_track_error = -(to_point_x * path_vec_y - to_point_y * path_vec_x)
+        # Positive when the vehicle is right of the path, so it steers left
+        cross_track_error = to_point_x * path_vec_y - to_point_y * path_vec_x
 
         # Cross-track steering
         theta_d = math.atan2(self.k * cross_track_error, self.ks + velocity)

@@ -258,6 +258,8 @@ class AutonomousTruckSystem:
                     'x': vehicle_state.x + obj.distance * np.cos(vehicle_state.theta),
                     'y': vehicle_state.y + obj.distance * np.sin(vehicle_state.theta),
                     'v': 0.0,  # Assume stationary
+                    'velocity': 0.0,
+                    'distance': obj.distance,
                     'lane': 0
                 })
 

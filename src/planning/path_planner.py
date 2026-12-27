@@ -244,8 +244,12 @@ class MotionPlanner:
         for T in T_samples:
             for d_target in target_d:
                 # Longitudinal trajectory
-                s1 = s0 + v0 * T + 0.5 * self.max_accel * T**2
-                s_poly = QuinticPolynomial(s0, v0, 0.0, s1, target_speed, 0.0, T)
+                # Only aim for a speed change that fits the accel and jerk limits
+                # over T (peaks of this profile are 1.5*dv/T and 6*dv/T**2)
+                dv = min(self.max_accel * T / 1.5, self.max_jerk * T**2 / 6)
+                v1 = float(np.clip(target_speed, v0 - dv, v0 + dv))
+                s1 = s0 + 0.5 * (v0 + v1) * T
+                s_poly = QuinticPolynomial(s0, v0, 0.0, s1, v1, 0.0, T)
 
                 # Lateral trajectory
                 d_poly = QuinticPolynomial(d0, 0.0, 0.0, d_target, 0.0, 0.0, T)
@@ -358,8 +362,9 @@ class BehavioralPlanner:
         target_d = [current_lane * self.lane_width]
 
         # Check for lane change opportunities
-        left_clear = self._is_lane_clear(current_lane - 1, surrounding_vehicles)
-        right_clear = self._is_lane_clear(current_lane + 1, surrounding_vehicles)
+        # Positive lateral offset is to the left of the reference path
+        left_clear = self._is_lane_clear(current_lane + 1, surrounding_vehicles)
+        right_clear = self._is_lane_clear(current_lane - 1, surrounding_vehicles)
 
         # Check if following slow vehicle
         front_vehicle = self._get_front_vehicle(current_lane, surrounding_vehicles)
@@ -367,10 +372,10 @@ class BehavioralPlanner:
         if front_vehicle and front_vehicle['velocity'] < ego_velocity - 5.0:
             # Slow vehicle ahead, consider lane change
             if left_clear:
-                target_d.append((current_lane - 1) * self.lane_width)
+                target_d.append((current_lane + 1) * self.lane_width)
                 self.current_state = BehaviorState.LANE_CHANGE_LEFT
             elif right_clear:
-                target_d.append((current_lane + 1) * self.lane_width)
+                target_d.append((current_lane - 1) * self.lane_width)
                 self.current_state = BehaviorState.LANE_CHANGE_RIGHT
             else:
                 self.current_state = BehaviorState.FOLLOW_VEHICLE

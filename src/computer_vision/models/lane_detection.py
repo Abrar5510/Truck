@@ -88,11 +88,11 @@ class DecoderBlock(nn.Module):
         """Forward pass with skip connection"""
         x = self.upsample(x)
 
-        # Handle size mismatch
-        if x.shape[2:] != skip.shape[2:]:
-            x = F.interpolate(x, size=skip.shape[2:], mode='bilinear', align_corners=True)
-
-        x = torch.cat([x, skip], dim=1)
+        # The last block has no skip connection
+        if skip is not None:
+            if x.shape[2:] != skip.shape[2:]:
+                x = F.interpolate(x, size=skip.shape[2:], mode='bilinear', align_corners=True)
+            x = torch.cat([x, skip], dim=1)
         x = self.relu(self.bn1(self.conv1(x)))
         x = self.relu(self.bn2(self.conv2(x)))
 

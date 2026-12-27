@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 import cv2
 
-# Add src to path
-sys.path.append(str(Path(__file__).parent.parent / 'src'))
+# Add the repository root to the path
+sys.path.append(str(Path(__file__).parent.parent))
 
 from src.computer_vision.models.lane_detection import LaneDetector, LaneConfig
 

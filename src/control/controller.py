@@ -150,8 +150,7 @@ class StanleyController:
         to_point_x = fx - tx
         to_point_y = fy - ty
 
-        # Cross-track error (positive = left of path)
-        # Positive when the vehicle is right of the path, so it steers left
+        # Cross-track error: positive when the vehicle is right of the path, so it steers left
         cross_track_error = to_point_x * path_vec_y - to_point_y * path_vec_x
 
         # Cross-track steering

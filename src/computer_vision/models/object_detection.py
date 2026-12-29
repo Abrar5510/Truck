@@ -10,6 +10,7 @@ Date: 2025-11-17
 
 import torch
 import torch.nn as nn
+import torchvision
 import numpy as np
 import cv2
 from typing import List, Tuple, Dict, Optional
